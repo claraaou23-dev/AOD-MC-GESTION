@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOD MC — Espace de gestion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111110;--side:#151412;--panel:#1b1a18;--panel2:#22201d;--line:#39342d;--text:#eee7da;--muted:#a59a89;--red:#a92d27;--red2:#d14a3d;--gold:#c7a45a;--green:#83aa70;--blue:#8da9c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#35251d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Barlow,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.sidebar{background:var(--side);border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{text-align:center;padding:8px 10px 20px;border-bottom:1px solid var(--line)}.brand-mark{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;color:var(--gold);font:32px "Pirata One";box-shadow:inset 0 0 0 4px var(--side),inset 0 0 0 5px var(--gold)}.brand h1{font:29px/1 "Pirata One";margin:0}.brand p{margin:7px 0 0;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:10px;font-weight:700}
+.nav-label{color:#766e63;font-size:10px;text-transform:uppercase;letter-spacing:1.7px;padding:0 12px;font-weight:800}.nav{display:grid;gap:4px}.nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 12px;border-radius:8px;text-align:left;display:flex;align-items:center;gap:11px;font-weight:600}.nav button:hover{background:#ffffff08;color:var(--text)}.nav button.active{background:linear-gradient(90deg,#7f211d55,transparent);border-color:#6e302b;color:#fff}.ico{width:21px;text-align:center;color:var(--gold);font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0}.status{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px}.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 9px #83aa7077}
+main{min-width:0;padding:27px clamp(15px,3vw,40px) 48px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.eyebrow{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:800}.page-title{font:clamp(29px,4vw,41px)/1.05 "Pirata One";margin:3px 0 0}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--panel);padding:8px 11px;border-radius:8px;color:var(--muted);font-size:11px}
+.view{display:none}.view.active{display:block}.grid{display:grid;gap:14px}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.stat{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:11px;padding:16px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:75px;height:75px;border:1px solid #c7a45a1c;border-radius:50%;right:-25px;top:-25px}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700}.stat-icon{color:var(--gold);font-size:18px}.stat-value{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-1px;margin:8px 0 1px}.stat-foot{font-size:10px;color:var(--muted)}.positive{color:var(--green)}.negative{color:#e06a5d}
+.columns{grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px;margin-bottom:14px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h2{font:24px "Pirata One";margin:0}.panel-sub{font-size:11px;color:var(--muted);margin:2px 0 0}.btn{border:1px solid var(--line);background:#26231f;color:var(--text);padding:8px 12px;border-radius:7px;font-weight:700;font-size:12px}.btn:hover{border-color:var(--gold)}.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.primary:hover{background:var(--red2)}.btn.danger{color:#e17a6f;border-color:#743a35}.btn.small{padding:5px 8px;font-size:11px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}.muted{color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:23px 10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff0d;vertical-align:middle}th{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#8f8577;font-weight:800}td{font-size:12px}tbody tr:hover{background:#ffffff05}.amount{font-weight:800;white-space:nowrap}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:10px;color:var(--muted);white-space:nowrap}.pill.good{color:var(--green);border-color:#45613c}.pill.warn{color:#e2b65d;border-color:#725b2e}.pill.bad{color:#e17a6f;border-color:#743a35}.pill.info{color:var(--blue);border-color:#40566b}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:grid;gap:4px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;background:#111110;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:9px 10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}.field textarea{min-height:65px;resize:vertical}.field select option,.toolbar select option{background:#171614}.form-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input{max-width:230px}.toolbar select{width:auto;min-width:130px}.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick{border:1px solid var(--line);background:#ffffff04;border-radius:8px;padding:12px;text-align:left;color:var(--text)}.quick b{display:block;font-size:12px;margin-top:4px}.quick span{color:var(--gold);font-size:18px}
+.activity{display:grid}.activity-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff0d;align-items:center}.activity-item:last-child{border:0}.activity-icon{width:32px;height:32px;border-radius:8px;background:#ffffff08;display:grid;place-items:center;color:var(--gold);flex:none}.activity-text{min-width:0;flex:1}.activity-text b{display:block;font-size:12px}.activity-text small{color:var(--muted);font-size:10px}.activity-value{font-weight:800;white-space:nowrap;font-size:12px}
+.bar-list{display:grid;gap:11px}.bar-row{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:9px;font-size:11px}.bar-track{height:7px;background:#ffffff0b;border-radius:20px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:20px}.bar-val{font-weight:700}
+.stock-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:13px}.stock-cat{background:#ffffff04;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:left;color:var(--text)}.stock-cat.active{border-color:var(--gold);background:#c7a45a12}.stock-cat b{display:block;font-size:19px}.stock-cat span{font-size:10px;color:var(--muted)}
+.notice{border:1px solid #765d2e;background:#c7a45a10;color:#d9c18d;border-radius:8px;padding:10px 12px;font-size:11px;margin-bottom:13px}.notice strong{color:#f0d99f}
+.chart{height:190px;width:100%;display:block}.chart text{fill:var(--muted);font:10px Barlow}.chart .gridline{stroke:#ffffff12;stroke-dasharray:4 4}.chart .line{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.modal-back{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modal-back.open{display:flex}.modal{width:min(590px,100%);max-height:90vh;overflow:auto;background:#1b1a18;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 20px 70px #000b}.modal h2{font:26px "Pirata One";margin:0 0 14px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#171512;padding:9px 15px;border-radius:7px;font-weight:800;font-size:12px;display:none;z-index:30;box-shadow:0 5px 25px #0008}.toast.show{display:block}
+.footer-note{font-size:10px;color:#82796d;margin-top:22px;line-height:1.5}.hide{display:none!important}
+@media(max-width:1000px){.app{grid-template-columns:205px minmax(0,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.stock-cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{position:relative;height:auto;padding:12px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;text-align:left;gap:12px;padding:3px 7px 12px}.brand-mark{width:43px;height:43px;font-size:24px;margin:0}.brand h1{font-size:25px}.brand p{font-size:9px}.nav-label{display:none}.nav{display:flex;overflow:auto;padding-bottom:3px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{width:auto}.side-bottom{display:none}main{padding:18px 12px 35px}.topbar{align-items:flex-start}.top-actions{justify-content:flex-end}.columns{grid-template-columns:1fr}.stats-grid{gap:8px}.stat{padding:12px}.stat-value{font-size:23px}.stock-cats{grid-template-columns:repeat(2,1fr)}.panel{padding:13px}.quick-actions{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.page-title{font-size:32px}}
+@media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.chip{display:none}.topbar{gap:6px}.stock-cats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">AOD</div><div><h1>Angel of Death MC</h1><p>Management system</p></div></div>
+ <div><div class="nav-label">Espace du club</div><nav class="nav" id="nav">
+  <button class="active" data-view="dashboard"><span class="ico">▦</span>Tableau de bord</button>
+  <button data-view="finance"><span class="ico">＄</span>Trésorerie</button>
+  <button data-view="members"><span class="ico">♟</span>Membres</button>
+  <button data-view="dues"><span class="ico">▣</span>Cotisations</button>
+  <button data-view="fines"><span class="ico">⚖</span>Amendes</button>
+  <button data-view="stock"><span class="ico">▤</span>Armurerie & stocks</button>
+  <button data-view="stats"><span class="ico">▥</span>Statistiques</button>
+  <button data-view="reports"><span class="ico">▧</span>Rapports</button>
+ </nav></div>
+ <div><div class="nav-label">Administration</div><nav class="nav">
+  <button data-view="activity"><span class="ico">◷</span>Journal d'activité</button>
+  <button data-view="access"><span class="ico">♙</span>Gestion des accès</button>
+  <button data-view="settings"><span class="ico">⚙</span>Paramètres</button>
+ </nav></div>
+ <div class="side-bottom"><div class="status"><span class="dot"></span><span id="storageStatus">Données enregistrées sur cet appareil</span></div></div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">Angel of Death MC · Espace privé</div><h1 class="page-title" id="pageTitle">Tableau de bord</h1></div><div class="top-actions"><span class="chip" id="today"></span><span class="chip" id="roleLabel">Mode local</span></div></header>
+
+<section class="view active" id="view-dashboard">
+ <div class="grid stats-grid">
+  <div class="stat"><div class="stat-head">Solde du club <span class="stat-icon">＄</span></div><div class="stat-value" id="dashBalance">$0</div><div class="stat-foot">Solde calculé depuis les opérations</div></div>
+  <div class="stat"><div class="stat-head">Entrées totales <span class="stat-icon">↗</span></div><div class="stat-value positive" id="dashIn">$0</div><div class="stat-foot">Toutes les recettes enregistrées</div></div>
+  <div class="stat"><div class="stat-head">Sorties totales <span class="stat-icon">↘</span></div><div class="stat-value negative" id="dashOut">$0</div><div class="stat-foot">Toutes les dépenses enregistrées</div></div>
+  <div class="stat"><div class="stat-head">Membres actifs <span class="stat-icon">♟</span></div><div class="stat-value" id="dashMembers">0</div><div class="stat-foot" id="dashDueFoot">0 cotisation(s) en attente</div></div>
+ </div>
+ <div class="grid columns">
+  <div>
+   <div class="panel"><div class="panel-head"><div><h2>Vue financière</h2><p class="panel-sub">Les dernières opérations de la caisse</p></div><button class="btn" data-goto="finance">Voir la caisse →</button></div><div id="dashRecent" class="activity"></div></div>
+   <div class="panel"><div class="panel-head"><div><h2>Accès rapides</h2><p class="panel-sub">Les actions les plus utilisées</p></div></div><div class="quick-actions">
+    <button class="quick" data-action="new-income"><span>＋＄</span><b>Ajouter une entrée</b></button>
+    <button class="quick" data-action="new-expense"><span>－＄</span><b>Enregistrer une sortie</b></button>
+    <button class="quick" data-goto="members"><span>♟</span><b>Gérer les membres</b></button>
+    <button class="quick" data-goto="dues"><span>▣</span><b>Suivre les cotisations</b></button>
+    <button class="quick" data-goto="stock"><span>▤</span><b>Gérer les stocks</b></button>
+    <button class="quick" data-goto="reports"><span>▧</span><b>Créer un rapport</b></button>
+   </div></div>
+  </div>
+  <div>
+   <div class="panel"><div class="panel-head"><div><h2>Points à surveiller</h2><p class="panel-sub">Éléments nécessitant une attention</p></div></div><div id="dashAlerts"></div></div>
+   <div class="panel"><div class="panel-head"><div><h2>État des stocks</h2><p class="panel-sub">Quantités par catégorie</p></div><button class="btn" data-goto="stock">Détails</button></div><div id="dashStock"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="view-finance">
+ <div class="grid stats-grid">
+  <div class="stat"><div class="stat-head">Solde actuel <span class="stat-icon">＄</span></div><div class="stat-value" id="finBalance">$0</div><div class="stat-foot">Entrées moins sorties</div></div>
+  <div class="stat"><div class="stat-head">Total des entrées <span class="stat-icon">↗</span></div><div class="stat-value positive" id="finIn">$0</div><div class="stat-foot">Cumul des recettes</div></div>
+  <div class="stat"><div class="stat-head">Total des sorties <span class="stat-icon">↘</span></div><div class="stat-value negative" id="finOut">$0</div><div class="stat-foot">Cumul des dépenses</div></div>
+  <div class="stat"><div class="stat-head">Opérations <span class="stat-icon">≡</span></div><div class="stat-value" id="finCount">0</div><div class="stat-foot">Mouvements enregistrés</div></div>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Nouvelle opération</h2><p class="panel-sub">Chaque mouvement est ajouté à l'historique</p></div></div>
+  <form id="txForm"><div class="form-grid">
+   <div class="field"><label>Type</label><select id="txType"><option value="in">Entrée d'argent</option><option value="out">Sortie d'argent</option></select></div>
+   <div class="field"><label>Montant ($)</label><input id="txAmount" type="number" min="1" step="1" required placeholder="Ex. 1500"></div>
+   <div class="field"><label>Catégorie</label><select id="txCategory"></select></div>
+   <div class="field"><label>Membre / responsable</label><select id="txMember"><option value="">Non renseigné</option></select></div>
+   <div class="field full"><label>Motif / détail</label><input id="txDesc" maxlength="160" placeholder="Explique brièvement l'opération"></div>
+  </div><div class="form-actions"><button class="btn primary" type="submit">Enregistrer l'opération</button></div></form>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Historique de la caisse</h2><p class="panel-sub">Filtre, recherche et gestion des opérations</p></div><span class="pill info" id="txCountPill">0 opération</span></div>
+  <div class="toolbar"><input id="txSearch" placeholder="Rechercher..."><select id="txFilter"><option value="">Toutes les catégories</option></select><select id="txKind"><option value="">Entrées et sorties</option><option value="in">Entrées</option><option value="out">Sorties</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Catégorie</th><th>Détail</th><th>Membre</th><th>Montant</th><th>Actions</th></tr></thead><tbody id="txTable"></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="view-members">
+ <div class="panel"><div class="panel-head"><div><h2>Ajouter un membre</h2><p class="panel-sub">Créer une fiche pour un membre du club</p></div></div>
+  <form id="memberForm"><div class="form-grid">
+   <div class="field"><label>Nom RP</label><input id="memberName" required maxlength="70" placeholder="Nom et prénom RP"></div>
+   <div class="field"><label>Grade</label><select id="memberRank"><option>Prospect</option><option>Membre</option><option>Road Captain</option><option>Sergent d’armes</option><option>Secrétaire</option><option>Trésorière</option><option>Vice-président</option><option>Président</option></select></div>
+   <div class="field"><label>Statut</label><select id="memberStatus"><option>Actif</option><option>En pause</option><option>Ancien membre</option></select></div>
+   <div class="field"><label>Date d'intégration</label><input id="memberDate" type="date"></div>
+   <div class="field"><label>Cotisation ($)</label><input id="memberDue" type="number" min="0" value="500"></div>
+   <div class="field"><label>Note (facultatif)</label><input id="memberNote" maxlength="140" placeholder="Information interne"></div>
+  </div><div class="form-actions"><button class="btn primary" type="submit">Ajouter le membre</button></div></form>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Annuaire du club</h2><p class="panel-sub">Fiches, grades et statuts</p></div><span class="pill info" id="memberCount">0 membre</span></div>
+  <div class="toolbar"><input id="memberSearch" placeholder="Rechercher un membre..."><select id="memberStatusFilter"><option value="">Tous les statuts</option><option>Actif</option><option>En pause</option><option>Ancien membre</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Membre</th><th>Grade</th><th>Statut</th><th>Intégration</th><th>Cotisation</th><th>Actions</th></tr></thead><tbody id="memberTable"></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="view-dues">
+ <div class="panel"><div class="panel-head"><div><h2>Suivi des cotisations</h2><p class="panel-sub">État des paiements pour la période en cours</p></div><button class="btn" id="resetDues">Nouvelle période</button></div>
+  <div class="notice">Une cotisation encaissée est automatiquement ajoutée à la trésorerie. La nouvelle période remet les membres actifs en attente de paiement.</div>
+  <div class="toolbar"><input id="duesSearch" placeholder="Rechercher un membre..."><select id="duesFilter"><option value="">Tous les statuts</option><option value="due">À payer</option><option value="paid">Payé</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Membre</th><th>Grade</th><th>Montant dû</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="duesTable"></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="view-fines">
+ <div class="panel"><div class="panel-head"><div><h2>Enregistrer une amende</h2><p class="panel-sub">Associer une amende à un membre</p></div></div>
+  <form id="fineForm"><div class="form-grid">
+   <div class="field"><label>Membre concerné</label><select id="fineMember" required></select></div>
+   <div class="field"><label>Montant ($)</label><input id="fineAmount" type="number" min="1" required placeholder="Ex. 250"></div>
+   <div class="field full"><label>Motif</label><input id="fineReason" maxlength="160" required placeholder="Motif de l'amende"></div>
+  </div><div class="form-actions"><button class="btn primary" type="submit">Enregistrer l'amende</button></div></form>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Registre des amendes</h2><p class="panel-sub">Suivi des montants dus et encaissés</p></div></div>
+  <div class="toolbar"><input id="fineSearch" placeholder="Rechercher..."><select id="fineFilter"><option value="">Toutes</option><option value="due">À payer</option><option value="paid">Payées</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Membre</th><th>Motif</th><th>Date</th><th>Montant</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="fineTable"></tbody></table></div>
+ </div>
+</section>
+
+<section class="view" id="view-stock">
+ <div class="panel"><div class="panel-head"><div><h2>Ajouter un article</h2><p class="panel-sub">Chaque catégorie possède son propre inventaire</p></div></div>
+  <form id="stockForm"><div class="form-grid">
+   <div class="field"><label>Catégorie</label><select id="stockCategory"><option>Armes</option><option>Munitions</option><option>Matériel</option><option>Vêtements</option><option>Autre</option></select></div>
+   <div class="field"><label>Nom de l'article</label><input id="stockName" required maxlength="90" placeholder="Nom de l'article"></div>
+   <div class="field"><label>Quantité initiale</label><input id="stockQty" type="number" min="0" value="1" required></div>
+   <div class="field"><label>Seuil d'alerte</label><input id="stockMin" type="number" min="0" value="2"></div>
+   <div class="field"><label>Détenteur / emplacement</label><input id="stockHolder" maxlength="70" placeholder="Armurerie ou membre"></div>
+   <div class="field"><label>Note</label><input id="stockNote" maxlength="140" placeholder="Détail facultatif"></div>
+  </div><div class="form-actions"><button class="btn primary" type="submit">Ajouter au stock</button></div></form>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Inventaire du club</h2><p class="panel-sub">Sélectionne une catégorie pour consulter ses articles</p></div><span class="pill info" id="stockCount">0 article</span></div>
+  <div class="stock-cats" id="stockCategoryCards"></div>
+  <div class="toolbar"><input id="stockSearch" placeholder="Rechercher un article..."><select id="stockHolderFilter"><option value="">Tous les détenteurs</option><option value="armurerie">Armurerie</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Article</th><th>Détenteur</th><th>Quantité</th><th>Seuil</th><th>État</th><th>Actions</th></tr></thead><tbody id="stockTable"></tbody></table></div>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Mouvements de stock</h2><p class="panel-sub">Historique des ajouts et retraits de quantité</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Article</th><th>Catégorie</th><th>Mouvement</th><th>Responsable</th></tr></thead><tbody id="movementTable"></tbody></table></div></div>
+</section>
+
+<section class="view" id="view-stats">
+ <div class="grid stats-grid">
+  <div class="stat"><div class="stat-head">Solde actuel</div><div class="stat-value" id="statBalance">$0</div><div class="stat-foot">Depuis le début du suivi</div></div>
+  <div class="stat"><div class="stat-head">Membres</div><div class="stat-value" id="statMembers">0</div><div class="stat-foot">Fiches enregistrées</div></div>
+  <div class="stat"><div class="stat-head">Articles en stock</div><div class="stat-value" id="statItems">0</div><div class="stat-foot">Quantité totale</div></div>
+  <div class="stat"><div class="stat-head">Amendes en attente</div><div class="stat-value" id="statFines">0</div><div class="stat-foot">Dossiers non réglés</div></div>
+ </div>
+ <div class="grid columns"><div class="panel"><div class="panel-head"><div><h2>Évolution de la caisse</h2><p class="panel-sub">Solde cumulé selon les opérations</p></div></div><div id="balanceChart"></div></div><div class="panel"><div class="panel-head"><div><h2>Dépenses par catégorie</h2><p class="panel-sub">Répartition des sorties</p></div></div><div id="expenseBars" class="bar-list"></div></div></div>
+ <div class="panel"><div class="panel-head"><div><h2>Bilan mensuel</h2><p class="panel-sub">Entrées et sorties par mois</p></div></div><div class="table-wrap"><table><thead><tr><th>Mois</th><th>Entrées</th><th>Sorties</th><th>Résultat</th></tr></thead><tbody id="monthlyTable"></tbody></table></div></div>
+</section>
+
+<section class="view" id="view-reports">
+ <div class="panel"><div class="panel-head"><div><h2>Rapport pour le bureau</h2><p class="panel-sub">Génère un compte rendu prêt à partager sur Discord</p></div><button class="btn primary" id="generateReport">Actualiser le rapport</button></div>
+  <div class="field"><label>Rapport généré</label><textarea id="reportText" rows="18" readonly></textarea></div>
+  <div class="form-actions"><button class="btn" id="downloadReport">Télécharger en .txt</button><button class="btn primary" id="copyReport">Copier le rapport</button></div>
+ </div>
+</section>
+
+<section class="view" id="view-activity">
+ <div class="panel"><div class="panel-head"><div><h2>Journal d'activité</h2><p class="panel-sub">Historique des actions enregistrées depuis ce navigateur</p></div><button class="btn" id="exportActivity">Exporter</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Action</th><th>Détail</th></tr></thead><tbody id="activityTable"></tbody></table></div></div>
+</section>
+
+<section class="view" id="view-access">
+ <div class="notice"><strong>À savoir :</strong> cette version est un prototype local. Le choix de rôle ci-dessous sert à prévisualiser les profils, mais ne constitue pas une authentification ni une protection réelle. Pour des accès sécurisés entre plusieurs membres, il faudra connecter le site à un serveur avec comptes individuels.</div>
+ <div class="panel"><div class="panel-head"><div><h2>Profils et permissions prévues</h2><p class="panel-sub">Structure des rôles pour la future version connectée</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Profil</th><th>Consultation</th><th>Gestion</th><th>Administration</th></tr></thead><tbody>
+   <tr><td><b>Président</b></td><td><span class="pill good">Complète</span></td><td><span class="pill good">Complète</span></td><td><span class="pill good">Complète</span></td></tr>
+   <tr><td><b>Vice-président</b></td><td><span class="pill good">Complète</span></td><td><span class="pill good">Selon attribution</span></td><td><span class="pill warn">Limitée</span></td></tr>
+   <tr><td><b>Trésorière</b></td><td><span class="pill good">Complète</span></td><td><span class="pill good">Finances & stocks</span></td><td><span class="pill warn">Limitée</span></td></tr>
+   <tr><td><b>Bureau</b></td><td><span class="pill good">Complète</span></td><td><span class="pill warn">Selon attribution</span></td><td><span class="pill bad">Non</span></td></tr>
+   <tr><td><b>Membre</b></td><td><span class="pill info">Limitée</span></td><td><span class="pill bad">Non</span></td><td><span class="pill bad">Non</span></td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="panel"><h2>Prévisualiser un profil</h2><p class="panel-sub">Pour préparer l'interface avant l'ajout d'une vraie connexion.</p><div class="toolbar" style="margin-top:13px"><select id="rolePreview"><option>Membre</option><option>Bureau</option><option>Trésorière</option><option>Vice-président</option><option>Président</option></select><span class="pill warn">Prévisualisation uniquement</span></div></div>
+</section>
+
+<section class="view" id="view-settings">
+ <div class="panel"><div class="panel-head"><div><h2>Paramètres du club</h2><p class="panel-sub">Personnaliser les informations affichées dans les rapports</p></div></div>
+  <form id="settingsForm"><div class="form-grid">
+   <div class="field"><label>Nom du club</label><input id="clubName" value="Angel of Death MC" required></div>
+   <div class="field"><label>Nom de l'espace</label><input id="clubTagline" value="Management system"></div>
+   <div class="field"><label>Montant de cotisation par défaut ($)</label><input id="defaultDue" type="number" min="0" value="500"></div>
+   <div class="field"><label>Devise</label><select id="currency"><option value="$">Dollar ($)</option></select></div>
+  </div><div class="form-actions"><button class="btn primary" type="submit">Enregistrer les paramètres</button></div></form>
+ </div>
+ <div class="panel"><div class="panel-head"><div><h2>Sauvegarde des données</h2><p class="panel-sub">Exporter ou restaurer les données stockées dans ce navigateur</p></div></div>
+  <div class="notice">Les données de cette version sont conservées dans le stockage local du navigateur. Elles ne sont pas automatiquement partagées avec les autres membres. Exporte régulièrement une sauvegarde.</div>
+  <div class="row"><button class="btn primary" id="backupExport">Exporter une sauvegarde JSON</button><label class="btn" for="backupImport" style="cursor:pointer">Importer une sauvegarde</label><input id="backupImport" type="file" accept=".json,application/json" class="hide"><button class="btn danger" id="resetAll">Réinitialiser les données</button></div>
+ </div>
+</section>
+
+<p class="footer-note">AOD MC · Espace de gestion interne. Les montants, membres et opérations sont des données de votre serveur RP. Pensez à exporter régulièrement une sauvegarde.</p>
+</main>
+</div>
+
+<div class="modal-back" id="modalBack"><div class="modal"><div class="panel-head"><h2 id="modalTitle">Modifier</h2><button class="btn" id="modalClose">Fermer ✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+const KEY="aod-management-v1", OLDKEY="aod-treso2";
+const $=id=>document.getElementById(id);
+const categories={in:["Cotisation","Business","Vente","Run","Don","Autre"],out:["Matériel","Armes & munitions","Essence","Réparations","Amende","Autre"]};
+const stockCats=["Armes","Munitions","Matériel","Vêtements","Autre"];
+let activeStock="Tout",data,settings={clubName:"Angel of Death MC",tagline:"Management system",defaultDue:500,currency:"$"},role="Mode local";
+const now=()=>Date.now(),uid=()=>Math.random().toString(36).slice(2,8)+now().toString(36);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>(settings.currency||"$")+Math.round(Number(n)||0).toLocaleString("fr-FR");
+const date=t=>new Date(t||now()).toLocaleDateString("fr-FR");
+const stamp=t=>new Date(t||now()).toLocaleString("fr-FR");
+function blank(){return {members:[],tx:[],fines:[],stock:[],moves:[],activity:[]}}
+function log(action,detail){data.activity.unshift({id:uid(),ts:now(),action,detail});data.activity=data.activity.slice(0,500);save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({data,settings}));$("storageStatus").textContent="Données enregistrées sur cet appareil"}catch(e){$("storageStatus").textContent="Stockage indisponible"}}
+function load(){
+ try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.data){data=Object.assign(blank(),x.data);settings=Object.assign(settings,x.settings||{});return}}catch(e){}
+ data=blank();
+ try{const old=JSON.parse(localStorage.getItem(OLDKEY));if(old){data.members=(old.members||[]).map(m=>({...m,status:"Actif",joined:m.joined||"",note:m.note||""}));data.tx=old.tx||[];data.fines=old.fines||[];data.stock=(old.stock||[]).map(s=>({...s,cat:stockCats.includes(s.cat)?s.cat:"Autre"}));data.moves=old.moves||[];log("Import initial","Données de l'ancienne trésorerie récupérées automatiquement");}}catch(e){}
+ save();
+}
+function totals(){let inc=0,out=0;data.tx.forEach(t=>{if(t.type==="in")inc+=Number(t.amt)||0;else out+=Number(t.amt)||0});return{inc,out,balance:inc-out}}
+function notify(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove("show"),2200)}
+function emptyRow(cols,msg){return `<tr><td colspan="${cols}" class="empty">${msg}</td></tr>`}
+function addTx(type,cat,amt,desc,who){const t={id:uid(),ts:now(),type,cat,amt:Number(amt),desc:desc||"",who:who||""};data.tx.unshift(t);log(type==="in"?"Entrée de caisse":"Sortie de caisse",`${money(amt)} · ${cat} · ${desc||"Sans détail"}`);return t}
+function fillSelect(id,items,first){const el=$(id);if(!el)return;const prev=el.value;el.innerHTML=(first?`<option value="">${esc(first)}</option>`:"")+items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");if(items.includes(prev))el.value=prev}
+function refreshMemberSelects(){const names=data.members.filter(m=>m.status!=="Ancien membre").map(m=>m.name);fillSelect("txMember",names,"Non renseigné");fillSelect("fineMember",names,"Choisir un membre")}
+function showView(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+ const titles={dashboard:"Tableau de bord",finance:"Trésorerie",members:"Gestion des membres",dues:"Cotisations",fines:"Amendes",stock:"Armurerie & stocks",stats:"Statistiques",reports:"Rapports",activity:"Journal d'activité",access:"Gestion des accès",settings:"Paramètres"};
+ $("pageTitle").textContent=titles[name]||"AOD MC";renderAll();
+}
+function renderDashboard(){
+ const t=totals();$("dashBalance").textContent=money(t.balance);$("dashIn").textContent=money(t.inc);$("dashOut").textContent=money(t.out);
+ const active=data.members.filter(m=>m.status!=="Ancien membre");$("dashMembers").textContent=active.length;
+ const unpaid=active.filter(m=>!m.paid&&Number(m.due)>0).length;$("dashDueFoot").textContent=unpaid+" cotisation(s) en attente";
+ $("dashRecent").innerHTML=data.tx.length?data.tx.slice().sort((a,b)=>b.ts-a.ts).slice(0,6).map(tx=>`<div class="activity-item"><div class="activity-icon">${tx.type==="in"?"↗":"↘"}</div><div class="activity-text"><b>${esc(tx.desc||tx.cat)}</b><small>${esc(tx.cat)} · ${date(tx.ts)}${tx.who?" · "+esc(tx.who):""}</small></div><div class="activity-value ${tx.type==="in"?"positive":"negative"}">${tx.type==="in"?"+":"−"}${money(tx.amt)}</div></div>`).join(""):emptyRow(1,"Aucune opération enregistrée.");
+ const pendingF=data.fines.filter(f=>!f.paid).length,low=data.stock.filter(s=>Number(s.qty)<=Number(s.min));
+ let alerts=[];if(unpaid)alerts.push(`<p>⚠ ${unpaid} cotisation(s) restent à encaisser.</p>`);if(pendingF)alerts.push(`<p>⚠ ${pendingF} amende(s) sont encore dues.</p>`);if(low.length)alerts.push(`<p>⚠ ${low.length} référence(s) ont atteint leur seuil de stock bas.</p>`);if(!alerts.length)alerts.push(`<p class="positive">✓ Aucun point urgent signalé.</p>`);
+ $("dashAlerts").innerHTML=alerts.join("");
+ $("dashStock").innerHTML=stockCats.map(c=>{const q=data.stock.filter(s=>s.cat===c).reduce((a,s)=>a+(Number(s.qty)||0),0);return `<div class="bar-row"><span>${c}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,q?Math.max(4,q):0)}%"></div></div><b class="bar-val">${q}</b></div>`}).join("");
+}
+function renderFinance(){
+ const t=totals();$("finBalance").textContent=money(t.balance);$("finIn").textContent=money(t.inc);$("finOut").textContent=money(t.out);$("finCount").textContent=data.tx.length;$("txCountPill").textContent=data.tx.length+" opération(s)";
+ const kind=$("txKind").value,cat=$("txFilter").value,search=$("txSearch").value.toLowerCase();
+ const rows=data.tx.slice().sort((a,b)=>b.ts-a.ts).filter(x=>(!kind||x.type===kind)&&(!cat||x.cat===cat)&&(!search||[x.cat,x.desc,x.who].join(" ").toLowerCase().includes(search)));
+ $("txTable").innerHTML=rows.length?rows.map(x=>`<tr><td>${date(x.ts)}</td><td><span class="pill ${x.type==="in"?"good":"bad"}">${x.type==="in"?"Entrée":"Sortie"}</span></td><td>${esc(x.cat)}</td><td>${esc(x.desc||"—")}</td><td>${esc(x.who||"—")}</td><td class="amount ${x.type==="in"?"positive":"negative"}">${x.type==="in"?"+":"−"}${money(x.amt)}</td><td><button class="btn small" data-edit-tx="${x.id}">Modifier</button> <button class="btn small danger" data-del-tx="${x.id}">Retirer</button></td></tr>`).join(""):emptyRow(7,"Aucune opération ne correspond à la recherche.");
+}
+function renderMembers(){
+ const q=$("memberSearch").value.toLowerCase(),sf=$("memberStatusFilter").value;
+ const list=data.members.filter(m=>(!sf||m.status===sf)&&(!q||[m.name,m.rank,m.note].join(" ").toLowerCase().includes(q)));
+ $("memberCount").textContent=data.members.length+" membre(s)";
+ $("memberTable").innerHTML=list.length?list.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.note?`<br><small class="muted">${esc(m.note)}</small>`:""}</td><td>${esc(m.rank)}</td><td><span class="pill ${m.status==="Actif"?"good":m.status==="En pause"?"warn":"info"}">${esc(m.status||"Actif")}</span></td><td>${m.joined?date(new Date(m.joined+"T12:00:00").getTime()):"—"}</td><td>${money(m.due)}</td><td><button class="btn small" data-edit-member="${m.id}">Modifier</button> <button class="btn small danger" data-del-member="${m.id}">Retirer</button></td></tr>`).join(""):emptyRow(6,"Aucun membre trouvé.");
+ refreshMemberSelects();
+}
+function renderDues(){
+ const q=$("duesSearch").value.toLowerCase(),f=$("duesFilter").value;
+ const list=data.members.filter(m=>m.status!=="Ancien membre"&&(!q||m.name.toLowerCase().includes(q))&&(!f||(f==="paid"?m.paid:!m.paid)));
+ $("duesTable").innerHTML=list.length?list.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.rank)}</td><td class="amount">${money(m.due)}</td><td><span class="pill ${m.paid?"good":"warn"}">${m.paid?"Payé":"À payer"}</span></td><td>${m.paid?`<button class="btn small" data-unpay="${m.id}">Annuler paiement</button>`:`<button class="btn small primary" data-pay="${m.id}">Encaisser</button>`}</td></tr>`).join(""):emptyRow(5,"Aucun membre à afficher.");
+}
+function renderFines(){
+ const q=$("fineSearch").value.toLowerCase(),f=$("fineFilter").value;
+ const list=data.fines.filter(x=>(!q||[x.who,x.why].join(" ").toLowerCase().includes(q))&&(!f||(f==="paid"?x.paid:!x.paid)));
+ $("fineTable").innerHTML=list.length?list.map(x=>`<tr><td>${esc(x.who)}</td><td>${esc(x.why)}</td><td>${date(x.ts)}</td><td class="amount">${money(x.amt)}</td><td><span class="pill ${x.paid?"good":"warn"}">${x.paid?"Payée":"À payer"}</span></td><td>${x.paid?"":`<button class="btn small primary" data-finepay="${x.id}">Encaisser</button>`} <button class="btn small danger" data-delfine="${x.id}">Retirer</button></td></tr>`).join(""):emptyRow(6,"Aucune amende trouvée.");
+ refreshMemberSelects();
+}
+function renderStock(){
+ const cats=["Tout",...stockCats];$("stockCategoryCards").innerHTML=cats.map(c=>{const qty=data.stock.filter(s=>c==="Tout"||s.cat===c).reduce((a,s)=>a+(Number(s.qty)||0),0);return `<button class="stock-cat ${activeStock===c?"active":""}" data-stock-cat="${esc(c)}"><span>${c==="Tout"?"Inventaire complet":esc(c)}</span><b>${qty}</b></button>`}).join("");
+ const q=$("stockSearch").value.toLowerCase(),hf=$("stockHolderFilter").value;
+ const list=data.stock.filter(s=>(activeStock==="Tout"||s.cat===activeStock)&&(!q||[s.name,s.holder,s.note].join(" ").toLowerCase().includes(q))&&(!hf||(hf==="armurerie"?!s.holder:s.holder===hf)));
+ $("stockCount").textContent=list.length+" article(s)";
+ $("stockTable").innerHTML=list.length?list.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.note?`<br><small class="muted">${esc(s.note)}</small>`:""}<br><span class="pill info">${esc(s.cat)}</span></td><td>${esc(s.holder||"Armurerie")}</td><td class="amount">${Number(s.qty)||0}</td><td>${Number(s.min)||0}</td><td><span class="pill ${(Number(s.qty)||0)<=(Number(s.min)||0)?"warn":"good"}">${(Number(s.qty)||0)<=(Number(s.min)||0)?"Stock bas":"Disponible"}</span></td><td><button class="btn small" data-stock-move="${s.id}" data-delta="1">＋</button> <button class="btn small" data-stock-move="${s.id}" data-delta="-1">−</button> <button class="btn small" data-edit-stock="${s.id}">Modifier</button> <button class="btn small danger" data-del-stock="${s.id}">Retirer</button></td></tr>`).join(""):emptyRow(6,"Aucun article dans cette catégorie.");
+ $("movementTable").innerHTML=data.moves.length?data.moves.slice().sort((a,b)=>b.ts-a.ts).slice(0,30).map(m=>`<tr><td>${stamp(m.ts)}</td><td>${esc(m.name)}</td><td>${esc(m.cat)}</td><td class="amount ${m.delta>0?"positive":"negative"}">${m.delta>0?"+":""}${m.delta}</td><td>${esc(m.by||"Gestion du stock")}</td></tr>`).join(""):emptyRow(5,"Aucun mouvement enregistré.");
+}
+function renderStats(){
+ const t=totals();$("statBalance").textContent=money(t.balance);$("statMembers").textContent=data.members.length;$("statItems").textContent=data.stock.reduce((a,s)=>a+(Number(s.qty)||0),0);$("statFines").textContent=data.fines.filter(f=>!f.paid).length;
+ const tx=data.tx.slice().sort((a,b)=>a.ts-b.ts);let balance=0,points=[0];tx.forEach(x=>{balance+=x.type==="in"?Number(x.amt):-Number(x.amt);points.push(balance)});
+ if(points.length<2){$("balanceChart").innerHTML='<p class="empty">Ajoute des opérations pour afficher la courbe.</p>'}else{const W=600,H=180,min=Math.min(0,...points),max=Math.max(1,...points),coords=points.map((v,i)=>`${i/(points.length-1)*W},${H-12-(v-min)/(max-min)*(H-24)}`).join(" ");$("balanceChart").innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du solde"><line class="gridline" x1="0" y1="45" x2="${W}" y2="45"/><line class="gridline" x1="0" y1="90" x2="${W}" y2="90"/><line class="gridline" x1="0" y1="135" x2="${W}" y2="135"/><polyline class="line" points="${coords}"/></svg><small class="muted">De ${money(min)} à ${money(max)} · ${tx.length} opération(s)</small>`}
+ const exp={};data.tx.filter(x=>x.type==="out").forEach(x=>exp[x.cat]=(exp[x.cat]||0)+Number(x.amt));const maxExp=Math.max(1,...Object.values(exp));$("expenseBars").innerHTML=Object.keys(exp).length?Object.entries(exp).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${v/maxExp*100}%"></div></div><b class="bar-val">${money(v)}</b></div>`).join(""):'<p class="empty">Aucune dépense enregistrée.</p>';
+ const months={};data.tx.forEach(x=>{const d=new Date(x.ts),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");if(!months[key])months[key]={in:0,out:0};months[key][x.type]+=Number(x.amt)});const keys=Object.keys(months).sort().reverse().slice(0,12);
+ $("monthlyTable").innerHTML=keys.length?keys.map(k=>{const m=months[k],label=new Date(k+"-01T12:00:00").toLocaleDateString("fr-FR",{month:"long",year:"numeric"});return `<tr><td>${label}</td><td class="positive">${money(m.in)}</td><td class="negative">${money(m.out)}</td><td class="amount">${money(m.in-m.out)}</td></tr>`}).join(""):emptyRow(4,"Aucune donnée mensuelle.");
+}
+function reportText(){
+ const t=totals(),unpaid=data.members.filter(m=>m.status!=="Ancien membre"&&!m.paid&&m.due>0),fines=data.fines.filter(f=>!f.paid),low=data.stock.filter(s=>s.qty<=s.min);
+ return `💀 ${settings.clubName} — RAPPORT DE GESTION\nDate : ${new Date().toLocaleDateString("fr-FR")}\n\nTRÉSORERIE\nSolde : ${money(t.balance)}\nEntrées : ${money(t.inc)}\nSorties : ${money(t.out)}\nNombre d'opérations : ${data.tx.length}\n\nMEMBRES & COTISATIONS\nMembres enregistrés : ${data.members.length}\nCotisations en attente : ${unpaid.length}${unpaid.length?"\n"+unpaid.map(m=>"- "+m.name+" : "+money(m.due)).join("\n"):""}\n\nAMENDES\nAmendes en attente : ${fines.length}${fines.length?"\n"+fines.map(f=>"- "+f.who+" : "+money(f.amt)+" ("+f.why+")").join("\n"):""}\n\nSTOCKS\n${stockCats.map(c=>c+" : "+data.stock.filter(s=>s.cat===c).reduce((a,s)=>a+(Number(s.qty)||0),0)).join("\n")}\nAlertes de stock bas : ${low.length}${low.length?"\n"+low.map(s=>"- "+s.name+" ("+s.qty+")").join("\n"):""}\n\nDERNIÈRES OPÉRATIONS\n${data.tx.slice().sort((a,b)=>b.ts-a.ts).slice(0,8).map(x=>"- "+(x.type==="in"?"+":"−")+money(x.amt)+" · "+x.cat+" · "+(x.desc||"Sans détail")).join("\n")||"Aucune opération"}`;
+}
+function renderActivity(){$("activityTable").innerHTML=data.activity.length?data.activity.slice(0,250).map(a=>`<tr><td>${stamp(a.ts)}</td><td><b>${esc(a.action)}</b></td><td>${esc(a.detail)}</td></tr>`).join(""):emptyRow(3,"Aucune activité enregistrée.");}
+function renderAll(){
+ renderDashboard();renderFinance();renderMembers();renderDues();renderFines();renderStock();renderStats();$("reportText").value=reportText();renderActivity();
+}
+function openModal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalBack").classList.add("open")}
+function closeModal(){$("modalBack").classList.remove("open")}
+function memberBy(id){return data.members.find(x=>x.id===id)}
+function txBy(id){return data.tx.find(x=>x.id===id)}
+function stockBy(id){return data.stock.find(x=>x.id===id)}
+function fineBy(id){return data.fines.find(x=>x.id===id)}
+function editTx(id){const x=txBy(id);if(!x)return;openModal("Modifier l'opération",`<form id="editTxForm"><div class="form-grid"><div class="field"><label>Type</label><select id="eTxType"><option value="in" ${x.type==="in"?"selected":""}>Entrée</option><option value="out" ${x.type==="out"?"selected":""}>Sortie</option></select></div><div class="field"><label>Montant</label><input id="eTxAmt" type="number" min="1" value="${x.amt}" required></div><div class="field"><label>Catégorie</label><input id="eTxCat" value="${esc(x.cat)}" required></div><div class="field"><label>Membre</label><input id="eTxWho" value="${esc(x.who)}"></div><div class="field full"><label>Détail</label><input id="eTxDesc" value="${esc(x.desc)}"></div></div><div class="form-actions"><button class="btn primary">Enregistrer</button></div></form>`);
+ $("editTxForm").onsubmit=e=>{e.preventDefault();Object.assign(x,{type:$("eTxType").value,amt:Number($("eTxAmt").value),cat:$("eTxCat").value,who:$("eTxWho").value,desc:$("eTxDesc").value});log("Opération modifiée",x.cat+" · "+money(x.amt));closeModal();renderAll();notify("Opération modifiée")}}
+function editMember(id){const m=memberBy(id);if(!m)return;openModal("Modifier la fiche membre",`<form id="editMemberForm"><div class="form-grid"><div class="field"><label>Nom RP</label><input id="eMName" value="${esc(m.name)}" required></div><div class="field"><label>Grade</label><select id="eMRank">${["Prospect","Membre","Road Captain","Sergent d’armes","Secrétaire","Trésorière","Vice-président","Président"].map(v=>`<option ${m.rank===v?"selected":""}>${v}</option>`).join("")}</select></div><div class="field"><label>Statut</label><select id="eMStatus">${["Actif","En pause","Ancien membre"].map(v=>`<option ${m.status===v?"selected":""}>${v}</option>`).join("")}</select></div><div class="field"><label>Date d'intégration</label><input id="eMDate" type="date" value="${esc(m.joined||"")}"></div><div class="field"><label>Cotisation ($)</label><input id="eMDue" type="number" min="0" value="${Number(m.due)||0}"></div><div class="field"><label>Note</label><input id="eMNote" value="${esc(m.note||"")}"></div></div><div class="form-actions"><button class="btn primary">Enregistrer</button></div></form>`);
+ $("editMemberForm").onsubmit=e=>{e.preventDefault();Object.assign(m,{name:$("eMName").value,rank:$("eMRank").value,status:$("eMStatus").value,joined:$("eMDate").value,due:Number($("eMDue").value),note:$("eMNote").value});log("Fiche membre modifiée",m.name);closeModal();renderAll();notify("Fiche mise à jour")}}
+function editStock(id){const s=stockBy(id);if(!s)return;openModal("Modifier l'article",`<form id="editStockForm"><div class="form-grid"><div class="field"><label>Catégorie</label><select id="eSCat">${stockCats.map(v=>`<option ${s.cat===v?"selected":""}>${v}</option>`).join("")}</select></div><div class="field"><label>Article</label><input id="eSName" value="${esc(s.name)}" required></div><div class="field"><label>Quantité</label><input id="eSQty" type="number" min="0" value="${s.qty}"></div><div class="field"><label>Seuil d'alerte</label><input id="eSMin" type="number" min="0" value="${s.min}"></div><div class="field"><label>Détenteur</label><input id="eSHold" value="${esc(s.holder||"")}"></div><div class="field"><label>Note</label><input id="eSNote" value="${esc(s.note||"")}"></div></div><div class="form-actions"><button class="btn primary">Enregistrer</button></div></form>`);
+ $("editStockForm").onsubmit=e=>{e.preventDefault();const old=s.qty;Object.assign(s,{cat:$("eSCat").value,name:$("eSName").value,qty:Number($("eSQty").value),min:Number($("eSMin").value),holder:$("eSHold").value,note:$("eSNote").value});if(old!==s.qty){data.moves.unshift({id:uid(),ts:now(),name:s.name,cat:s.cat,delta:s.qty-old,by:"Correction d'inventaire"})}log("Article modifié",s.name);closeModal();renderAll();notify("Article mis à jour")}}
+function exportFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+// Navigation and forms
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
+$("today").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+$("txType").addEventListener("change",()=>{fillSelect("txCategory",categories[$("txType").value])});
+$("txForm").onsubmit=e=>{e.preventDefault();const amount=Number($("txAmount").value);if(amount<=0)return;addTx($("txType").value,$("txCategory").value,amount,$("txDesc").value,$("txMember").value);e.target.reset();fillSelect("txCategory",categories[$("txType").value]);renderAll();notify("Opération enregistrée")};
+$("memberForm").onsubmit=e=>{e.preventDefault();const m={id:uid(),name:$("memberName").value.trim(),rank:$("memberRank").value,status:$("memberStatus").value,joined:$("memberDate").value,due:Number($("memberDue").value)||0,note:$("memberNote").value,paid:false};if(!m.name)return;data.members.push(m);log("Membre ajouté",m.name+" · "+m.rank);e.target.reset();$("memberDue").value=settings.defaultDue;renderAll();notify("Membre ajouté")};
+$("fineForm").onsubmit=e=>{e.preventDefault();const f={id:uid(),who:$("fineMember").value,amt:Number($("fineAmount").value),why:$("fineReason").value,ts:now(),paid:false};if(!f.who||f.amt<=0){notify("Choisis un membre et un montant");return}data.fines.unshift(f);log("Amende enregistrée",f.who+" · "+money(f.amt));e.target.reset();renderAll();notify("Amende enregistrée")};
+$("stockForm").onsubmit=e=>{e.preventDefault();const s={id:uid(),cat:$("stockCategory").value,name:$("stockName").value.trim(),qty:Number($("stockQty").value),min:Number($("stockMin").value)||0,holder:$("stockHolder").value,note:$("stockNote").value};if(!s.name)return;data.stock.push(s);if(s.qty)data.moves.unshift({id:uid(),ts:now(),name:s.name,cat:s.cat,delta:s.qty,by:"Ajout initial"});log("Article ajouté au stock",s.name+" · "+s.cat+" · quantité "+s.qty);e.target.reset();$("stockQty").value=1;$("stockMin").value=2;renderAll();notify("Article ajouté au stock")};
+$("settingsForm").onsubmit=e=>{e.preventDefault();settings.clubName=$("clubName").value;settings.tagline=$("clubTagline").value;settings.defaultDue=Number($("defaultDue").value)||0;settings.currency=$("currency").value;log("Paramètres modifiés","Informations du club");save();renderAll();notify("Paramètres enregistrés")};
+["txSearch","txFilter","txKind"].forEach(id=>$(id).addEventListener("input",renderFinance));
+["memberSearch","memberStatusFilter"].forEach(id=>$(id).addEventListener("input",renderMembers));
+["duesSearch","duesFilter"].forEach(id=>$(id).addEventListener("input",renderDues));
+["fineSearch","fineFilter"].forEach(id=>$(id).addEventListener("input",renderFines));
+["stockSearch","stockHolderFilter"].forEach(id=>$(id).addEventListener("input",renderStock));
+$("resetDues").onclick=()=>{if(!confirm("Démarrer une nouvelle période ? Tous les membres non anciens repasseront à « À payer »."))return;data.members.forEach(m=>{if(m.status!=="Ancien membre")m.paid=false});log("Nouvelle période de cotisations","Les paiements ont été réinitialisés");renderAll();notify("Nouvelle période démarrée")};
+$("generateReport").onclick=()=>{$("reportText").value=reportText();notify("Rapport actualisé")};
+$("copyReport").onclick=async()=>{try{await navigator.clipboard.writeText($("reportText").value);notify("Rapport copié")}catch(e){$("reportText").select();notify("Sélectionne le texte pour le copier")}};
+$("downloadReport").onclick=()=>exportFile("AOD-rapport-"+new Date().toISOString().slice(0,10)+".txt",$("reportText").value,"text/plain;charset=utf-8");
+$("exportActivity").onclick=()=>exportFile("AOD-journal-activite.json",JSON.stringify(data.activity,null,2),"application/json");
+$("backupExport").onclick=()=>exportFile("AOD-sauvegarde-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify({data,settings},null,2),"application/json");
+$("backupImport").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!x.data||!Array.isArray(x.data.members)||!Array.isArray(x.data.tx))throw new Error("format");if(!confirm("Remplacer les données actuelles par cette sauvegarde ?"))return;data=Object.assign(blank(),x.data);settings=Object.assign(settings,x.settings||{});save();renderAll();notify("Sauvegarde importée")}catch(err){notify("Fichier de sauvegarde invalide")}e.target.value=""};
+$("resetAll").onclick=()=>{if(!confirm("Attention : supprimer toutes les données locales AOD ? Exportez une sauvegarde avant de continuer. Cette action est irréversible."))return;if(!confirm("Confirmer une seconde fois la réinitialisation ?"))return;data=blank();save();renderAll();notify("Données réinitialisées")};
+$("modalClose").onclick=closeModal;$("modalBack").addEventListener("click",e=>{if(e.target===$("modalBack"))closeModal()});
+$("rolePreview").onchange=()=>{$("roleLabel").textContent="Aperçu : "+$("rolePreview").value;notify("Aperçu du profil : "+$("rolePreview").value)};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.action==="new-income"||b.dataset.action==="new-expense"){showView("finance");$("txType").value=b.dataset.action==="new-income"?"in":"out";fillSelect("txCategory",categories[$("txType").value]);$("txAmount").focus()}
+ if(b.dataset.stockCat){activeStock=b.dataset.stockCat;renderStock()}
+ if(b.dataset.pay){const m=memberBy(b.dataset.pay);if(m&&!m.paid){m.paid=true;addTx("in","Cotisation",m.due,"Cotisation de "+m.name,m.name);log("Cotisation encaissée",m.name+" · "+money(m.due));renderAll();notify("Cotisation encaissée")}}
+ if(b.dataset.unpay){const m=memberBy(b.dataset.unpay);if(m&&confirm("Annuler le statut payé pour "+m.name+" ? L'opération de caisse ne sera pas supprimée automatiquement.")){m.paid=false;log("Paiement de cotisation annulé",m.name);renderAll()}}
+ if(b.dataset.finepay){const f=fineBy(b.dataset.finepay);if(f&&!f.paid){f.paid=true;addTx("in","Amende",f.amt,"Amende : "+f.why,f.who);log("Amende encaissée",f.who+" · "+money(f.amt));renderAll();notify("Amende encaissée")}}
+ if(b.dataset.delTx){const x=txBy(b.dataset.delTx);if(x&&confirm("Retirer cette opération ? Le solde sera recalculé.")){data.tx=data.tx.filter(t=>t.id!==x.id);log("Opération retirée",x.cat+" · "+money(x.amt));renderAll()}}
+ if(b.dataset.editTx)editTx(b.dataset.editTx);
+ if(b.dataset.editMember)editMember(b.dataset.editMember);
+ if(b.dataset.delMember){const m=memberBy(b.dataset.delMember);if(m&&confirm("Retirer la fiche de "+m.name+" ? L'historique financier restera conservé.")){data.members=data.members.filter(x=>x.id!==m.id);log("Membre retiré",m.name);renderAll()}}
+ if(b.dataset.delFine){const f=fineBy(b.dataset.delFine);if(f&&confirm("Supprimer cette amende ?")){data.fines=data.fines.filter(x=>x.id!==f.id);log("Amende supprimée",f.who+" · "+money(f.amt));renderAll()}}
+ if(b.dataset.stockMove){const s=stockBy(b.dataset.stockMove),delta=Number(b.dataset.delta);if(s){if(delta<0&&s.qty<=0){notify("Stock déjà à zéro");return}s.qty+=delta;data.moves.unshift({id:uid(),ts:now(),name:s.name,cat:s.cat,delta,by:"Mouvement manuel"});log(delta>0?"Entrée de stock":"Retrait de stock",s.name+" · "+(delta>0?"+":"")+delta);renderAll();notify(delta>0?"Quantité ajoutée":"Quantité retirée")}}
+ if(b.dataset.editStock)editStock(b.dataset.editStock);
+ if(b.dataset.delStock){const s=stockBy(b.dataset.delStock);if(s&&confirm("Retirer définitivement "+s.name+" de l'inventaire ?")){data.stock=data.stock.filter(x=>x.id!==s.id);log("Article retiré de l'inventaire",s.name);renderAll()}}
+});
+load();
+$("clubName").value=settings.clubName;$("clubTagline").value=settings.tagline;$("defaultDue").value=settings.defaultDue;$("currency").value=settings.currency;
+fillSelect("txCategory",categories.in);fillSelect("txFilter",[...new Set([...categories.in,...categories.out])]);
+$("memberDue").value=settings.defaultDue;
+renderAll();
+})();
+</script>
+</body>
+</html>

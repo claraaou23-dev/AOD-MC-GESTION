@@ -12,4 +12,3 @@ run_worker_first = ["/api/*"]
 binding = "DB"
 database_name = "aod-mc-gestion-db"
 database_id = "a3dcfd91-9b51-4860-9cab-599cc1140393"
-migrations_dir = "migrations"
